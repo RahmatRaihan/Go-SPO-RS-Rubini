@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabaseClient';
+import { supabase, isMockMode } from '../lib/supabaseClient';
 import { Lock, Mail, Stethoscope, AlertCircle } from 'lucide-react';
 
 export default function Login() {
@@ -129,14 +129,16 @@ export default function Login() {
         </form>
 
         {/* Note info */}
-        <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col items-center">
-          <span className="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/50">
-            Akses Demo Aktif
-          </span>
-          <p className="text-[10px] text-slate-400 text-center font-medium mt-1.5 max-w-[280px]">
-            Masuk instan menggunakan email: <code className="text-teal-700 font-bold bg-slate-100 px-1 rounded">admin@rubini.go.id</code> dan sandi: <code className="text-teal-700 font-bold bg-slate-100 px-1 rounded">admin123</code>
-          </p>
-        </div>
+        {isMockMode && (
+          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col items-center">
+            <span className="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/50">
+              Akses Demo Aktif
+            </span>
+            <p className="text-[10px] text-slate-400 text-center font-medium mt-1.5 max-w-[280px]">
+              Masuk instan menggunakan email: <code className="text-teal-700 font-bold bg-slate-100 px-1 rounded">admin@rubini.go.id</code> dan sandi: <code className="text-teal-700 font-bold bg-slate-100 px-1 rounded">admin123</code>
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
