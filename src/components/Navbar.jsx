@@ -152,6 +152,20 @@ export default function Navbar() {
               >
                 Dashboard Admin
               </Link>
+              <Link
+                to="/admin/spo"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition-all"
+              >
+                Kelola SPO
+              </Link>
+              <Link
+                to="/admin/rekapitulasi"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition-all"
+              >
+                Rekapitulasi
+              </Link>
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between px-3">
                 <div className="flex items-center space-x-2">
                   <div className="h-9 w-9 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold border border-teal-200">
